@@ -1,0 +1,108 @@
+{
+    "attachments": [
+        {
+            "data_filename": "1265167.png",
+            "original_filename": "bar1.png",
+            "thumb_filename": "thumbs\/1265167.jpg"
+        },
+        {
+            "data_filename": "1265168.png",
+            "original_filename": "bar2.png",
+            "thumb_filename": "thumbs\/1265168.jpg"
+        }
+    ],
+    "resource_id": 35878,
+    "current_version_id": 74451,
+    "download_count": 0,
+    "resource_version_id": 75347,
+    "version_string": "4.79",
+    "last_update": 1793628776,
+    "rating_avg": 4.66667,
+    "rating_count": 0,
+    "rating_sum": 0,
+    "resource_category_id": 10,
+    "resource_date": 1758185478,
+    "review_count": 36,
+    "tag_line": "Allows for the repair of individual parts.",
+    "update_count": 20,
+    "path": "MVSO61EBL\/74451\/",
+    "filename": "IndividualPartRepair.zip",
+    "title": "Individual Part Repair Menu",
+    "user_id": 509563,
+    "username": "Jesus Goose",
+    "tagid": "MVSO61EBL",
+    "message": "Adds a new UI app called \"Individual Part Repair Menu\" that can be used to select individual parts for repair with support for Career Mode. It also introduces a custom beamstate save\/load system that saves damage per vehicle configuration, allowing damage states to persist across maps and sessions.\n\n[CENTER][ATTACH]1265167[\/ATTACH]\n[ATTACH]1265168[\/ATTACH][\/CENTER]\n\n\n[B]How to use:[\/B]\n[CENTER][B][MEDIA=youtube]c4yeO0glQts[\/MEDIA]\n\n[\/B][\/CENTER]\n[B]V4.5 Introduces New Walking Repair Options.[\/B] Regenerate, repair, and reattach broken parts from outside the car without opening menus. Make sure to bind the controls in \"Gameplay\" settings.\n\n[CENTER][MEDIA=youtube]ub2ulE8rH-E[\/MEDIA][\/CENTER]\n\n[SIZE=3][B]Tips[\/B][\/SIZE]\n[LIST]\n[*]Use the [B]Aggressive Fix[\/B] option when a part is not repairing correctly. It will force all nodes attached to the part to be realigned, sometimes breaking other parts.\n[*]To keep existing damage while adding or removing parts, [B]save before making changes[\/B] and [B]load after[\/B].\n[LIST]\n[*]Tuning parts works mostly the same, though some variables may break or require a repair before changes take effect.\n[\/LIST]\n[*]Small repairs usually cause no issues. However, if the [B]vehicle\u2019s frame is bent[\/B], parts may no longer align correctly.\n[LIST]\n[*]You can use the [B]Regenerate[\/B] mode to repair just the frame if needed..\n[\/LIST]\n[*]If specific parts cause issues, you can temporarily remove them and add them back later.\n[*]Saves are stored by config name allowing for multiple saves per vehicle. To set up a new vehicle make sure to [B]save and load the config[\/B] [B]before [\/B]using the menu.\n[\/LIST]\n\nSave files are stored in the vehicles folder inside your user directory. They\u2019re typically under 1 MB each, so keeping a large number of saves shouldn\u2019t cause any problems.\n\nIf you want to support future modding shenanigans check out my [URL='https:\/\/www.patreon.com\/JesusGoose']Patreon[\/URL].\n\nFeel free to leave suggestions or report issues here: [URL]https:\/\/www.beamng.com\/threads\/individual-part-repair-menu.106103\/[\/URL]",
+    "category_title": "",
+    "prefix_title": "",
+    "via": "packed by repo on Mon, 23 Nov 2026 11:07:10 GMT",
+    "hashes": [
+        [
+            "lua\/vehicle\/extensions\/careerpartrepair.lua",
+            "1af24b0d38ed6b76"
+        ],
+        [
+            "lua\/vehicle\/extensions\/partregenerate.lua",
+            "963c8d7ba0343799"
+        ],
+        [
+            "lua\/vehicle\/extensions\/partrepair.lua",
+            "ec0561646ff0935c"
+        ],
+        [
+            "lua\/ge\/extensions\/core\/input\/actions\/carryRepair.json",
+            "700ed3bf43ec65e4"
+        ],
+        [
+            "lua\/ge\/extensions\/career\/modules\/careerrepair.lua",
+            "f09b433563ff8791"
+        ],
+        [
+            "lua\/ge\/extensions\/rally\/rallyRepair.lua",
+            "41898ac4f8658bd0"
+        ],
+        [
+            "lua\/ge\/extensions\/walkingRepairs.lua",
+            "ccf936575c4d1058"
+        ],
+        [
+            "lua\/ge\/extensions\/partRepairMenu.lua",
+            "dbd02af427c58623"
+        ],
+        [
+            "lua\/ge\/extensions\/partRemove.lua",
+            "d7be2d0fabfe6c50"
+        ],
+        [
+            "ui\/modules\/apps\/partTestApp\/app.json",
+            "3be16f7e0c76eca3"
+        ],
+        [
+            "ui\/modules\/apps\/partTestApp\/app.js",
+            "43a82ff338e1ad59"
+        ],
+        [
+            "ui\/modules\/apps\/partTestApp\/app.png",
+            "fc7e48fa16996034"
+        ],
+        [
+            "ui\/modules\/apps\/careerRepairApp\/app.json",
+            "b59903526f83a407"
+        ],
+        [
+            "ui\/modules\/apps\/careerRepairApp\/app.html",
+            "9cfa68e86ebbf2ea"
+        ],
+        [
+            "ui\/modules\/apps\/careerRepairApp\/app.js",
+            "d99db3cdc2394976"
+        ],
+        [
+            "ui\/modules\/apps\/careerRepairApp\/app.png",
+            "dfe90edc87673f65"
+        ],
+        [
+            "doc.txt",
+            "f6ab06c922d6dd4f"
+        ]
+    ]
+}

@@ -1,0 +1,27 @@
+Individual Part Repair Documentation
+
+-- Repair System --
+The Individual Part Repair mod uses a custom beamstate saving and loaded system that is based off the vanilla systems.
+The vanilla beamstate system simply serializes all beams and nodes in order, relying on the order to remain the same or else deformation will not apply correctly. This causes issues when trying to load deformation on a vehicle after changing parts.
+The IPR beamstate system serializes nodes and beams based on part origin and other identifiers, allowing for more dynamic use as deformation can still be applied even with part changes. This behavior also allows for deformation to be skipped for certain parts, enabling "part repairs".
+
+
+-- Repair Options --
+
+The "Deep" repair option was introduced due to limitations with early versions of the Individual Part Repair Menu, allowing for all children of a selected part to be repaired too as it is often required. The functionality is no longer needed as multiple parts can be selected in the new menu, but is kept as its a more performant option.
+The "Aggressive Fix" option is used for parts that have trouble repairing normally, when active additional nodes from nearby parts are also marked for repair so that the part may line up better.
+The "Safe Reset" option will use the "smart teleport" option from the vanilla game after loading damage, moving the vehicle to a safe location and flipping it upright if needed. Will sometimes cause the vehicle to teleport under the map (vanilla issue).
+The "Attach On Fix" option will trigger the "Attach" repair mode after completeing a normal repair, this can help force parts to connect even when they don't line up properly but may cause other issues.
+
+-- Repair Modes --
+
+The basic "Repair" mode will simply apply deformation to all parts except ones selected for repair, this works well as long as the parent part and vehicle frame are not badly deformed. Damage is loaded relative to vehicle refnodes (usually the corners of the frame), and deformed refnodes will cause parts to be misaligned.
+The "Remove" mode will simply remove the selected parts from the vehicle, this is done by changing the config and reapplying deformation afterwards.
+The "Regenerate" mode is an adaptation of the "Beam Regenerator" mod's functionality but for individual parts.
+The "Attach" mode is an experimental mode that only attempts to repair beam broken and deformation states, which allows for parts that are close to their original position to be reattached to the parent parts without regard to refnode deformation.
+
+
+-- Beam Precompression Fixes --
+In BeamNG certain part assemblies, such as suspension, will spawn in one position but have beams dynamically change size to account for variables like suspension tuning. This can cause issues when loading deformation states as technically the precompression has already been applied, however the game still attempts to apply precompression on reset regardless and causes incorrect beam lengths.
+To fix this, the beamPrecompressionTime can be set to a value smaller than the deltaTime of the physics fps (such as 0.00000001) to cause the precompression to be applied instantly to match the existing deformation state.
+This value will need to be reset when the part is repaired or vehicle is reset normally as otherwise it can cause beams to explode. In this system a cache of unmodified precompression values is stored and loaded when needed to preserve original values.

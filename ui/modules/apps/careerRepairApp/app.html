@@ -1,0 +1,160 @@
+<style>
+.list-button {
+    display: inline-block;
+    border: 1px solid black;
+    border-radius: 4px;
+    margin-bottom: 4px;
+    background: rgba(50, 50, 50, 0.75);
+    padding: 4px 8px;
+    cursor: pointer;
+    color: white;
+    white-space: nowrap;
+    transition: background 0.15s ease;
+}
+.list-button:hover {
+    background: rgba(80, 80, 80, 0.9);
+}
+
+.tree-row {
+    position: relative;
+    padding-left: 40px;
+    margin-bottom: 4px;
+    white-space: nowrap;
+    display: block;
+}
+
+.tree-control {
+    position: absolute;
+    width: 18px;
+    height: 18px;
+    line-height: 18px;
+    text-align: center;
+    background: rgba(220,220,220,0.3);
+    border: 1px solid black;
+    border-radius: 3px;
+    cursor: pointer;
+}
+
+.tree-control.add { left: -4px; top: 6px; }
+.tree-control.arrow { left: 18px; top: 6px; }
+</style>
+
+<div style="position:relative; padding:8px; font:15px/1.5 sans-serif; height:100%; box-sizing:border-box;">
+
+    <span ng-click="toggleMinimized()"
+          style="position:absolute; top:12px; right:8px; cursor:pointer;
+                 display:inline-block; width:30px; height:30px; line-height:30px;
+                 text-align:center; font-size:18px; margin-right:4px;
+                 background:rgba(220,220,220,0.3); border:1px solid black; border-radius:3px;">
+        {{ minimized ? '🛠' : '🛠' }}
+    </span>
+
+    <div ng-show="!minimized"
+         style="display:flex; flex-direction:column; height:100%;
+                background:rgba(0,0,0,0.3); border-radius:8px; border:1px solid black; padding:8px; box-sizing:border-box;">
+
+        <!-- Top Buttons: Toggles -->
+        <div style="
+          margin-bottom: 4px;
+          display: flex;
+          flex-wrap: wrap;
+          gap: 6px;
+          justify-content: flex-start;
+          align-items: center;
+        ">
+          <button class="list-button" ng-click="toggleDeep()">Deep Fix: {{useDeep ? 'ON' : 'OFF'}}</button>
+          <button class="list-button" ng-click="toggleAggressive()">Aggressive Fix: {{aggressiveFix ? 'ON' : 'OFF'}}</button>
+          <button class="list-button" ng-click="toggleAttach()">Attach on Fix: {{attachFix ? 'ON' : 'OFF'}}</button>
+          <button class="list-button" ng-click="toggleSafeReset()">Safe Reset: {{safeReset ? 'ON' : 'OFF'}}</button>
+          <button class="list-button" ng-click="togglePartVisibility()">Visibility: {{partVisibility}}</button>
+        </div>
+
+        <!-- Second Row: Actions -->
+        <div style="
+          margin-bottom: 8px;
+          display: flex;
+          flex-wrap: wrap;
+          gap: 6px;
+          justify-content: flex-start;
+          align-items: center;
+        ">
+          <button class="list-button" ng-click="saveParts()" ng-show="isCheats">💾 Save</button>
+          <button class="list-button" ng-click="loadParts()" ng-show="isCheats">📂 Load</button>
+          <button class="list-button" ng-click="refuel()" ng-show="isCheats">⛽ Refuel</button>
+          <button class="list-button" ng-click="undoParts()">↩️ Undo</button>
+          <button class="list-button" ng-click="togglePartMode()">Mode: {{partMode}}</button>
+          <button class="list-button" ng-click="toggleAutosave()" ng-show="!isCareer">Auto Save/Load: {{enableAuto ? 'ON' : 'OFF'}}</button>
+        </div>
+
+        <!-- Search Bar -->
+        <input type="text" ng-model="search.text" placeholder="Search parts..." 
+               style="width:100%; margin-bottom:8px; padding:4px; color:white; 
+                      background:rgba(0,0,0,0.65); border:1px solid black; border-radius:3px;"/>
+
+        <!-- Main Content: Left tree + Right selection -->
+        <div style="flex:1; display:flex; gap:16px; overflow:hidden;">
+            <!-- Left Tree -->
+            <div style="flex:1; min-width:0; border:1px solid black; background:rgba(0,0,0,0.35);
+                        overflow-y:auto; overflow-x:auto; border-radius:8px; display:flex; flex-direction:column;">
+                <h4 style="color:white; background:rgba(0,0,0,0.65);
+                           border-bottom:1px solid black; padding:6px; margin:0;
+                           border-radius:3px; position:sticky; top:0; left:0; right:0; z-index:1;">
+                    Vehicle Parts
+                    <button class="list-button" style="margin-left:8px; padding:2px 6px;" ng-click="collapseTree(tree)">Collapse All</button>
+                </h4>
+                <div style="padding:6px 6px 0 6px;">
+                    <part-tree node="tree"
+                               part-names="partNames"
+                               search="search"
+                               selected-parts="selectedParts"
+                               part-damage-data="partDamageData"
+                               part-visibility="partVisibility"
+                               side="'left'"
+							   on-hover="hoverPart(node)"
+							   on-leave="clearHoverPart()">
+							   </part-tree>
+                </div>
+            </div>
+
+            <!-- Right Selected Parts -->
+            <div style="flex:1; min-width:0; border:1px solid black; background:rgba(0,0,0,0.35);
+                        overflow-y:auto; border-radius:8px; display:flex; flex-direction:column; position:relative;">
+
+                <h4 style="color:white; background:rgba(0,0,0,0.65);
+                           border-bottom:1px solid black; padding:6px; margin:0;
+                           border-radius:3px; position:sticky; top:0; z-index:1;">
+                    Selected Parts
+                    <button class="list-button" style="margin-left:8px; padding:2px 6px;" ng-click="clearSelected()">Clear</button>
+                </h4>
+
+                <div style="flex:1; padding:6px; overflow:auto;">
+                    <div ng-repeat="(partId, chosenName) in selectedParts track by partId"
+                         class="list-button"
+                         style="margin-bottom:4px; display:flex; justify-content:space-between; cursor:pointer;"
+                         ng-click="removeSelected(partId)"
+						 ng-mouseenter="hoverPart(findNodeById(tree, partId))"
+						 ng-mouseleave="clearHoverPart()">
+                        <span>{{localize(partNames[chosenName].information.name) || chosenName || partId}}</span>
+                        <span>${{ getPartRepairCost(partId, chosenName) | number:0 }}</span>
+                    </div>
+                </div>
+
+                <div style="color:white; background:rgba(0,0,0,0.65);
+                            border-top:1px solid black; padding:6px; text-align:right;
+                            font-weight:bold; border-radius:3px; position:sticky; bottom:0; z-index:1;">
+                    Total: ${{ totalPrice | number:0 }}
+                </div>
+            </div>
+        </div>
+
+        <!-- Repair Button -->
+        <div style="margin-top:8px;">
+            <button class="list-button"
+                    style="width:100%;"
+                    ng-style="{'background': canAffordRepair ? 'rgba(50,50,50,0.75)' : 'rgba(150,30,30,0.85)'}"
+                    ng-click="repairSelected()">
+                {{partMode}} Selected Parts
+            </button>
+        </div>
+    </div>
+</div>

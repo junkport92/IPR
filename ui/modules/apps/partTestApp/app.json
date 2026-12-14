@@ -1,0 +1,10 @@
+{
+  "name": "Individual Part Repair (Old)",
+  "author": "Jesus Goose",
+  "version": "2.9",
+  "description": "Allows for the repair of individual parts.",
+  "directive": "partTestApp",
+  "domElement": "<part-test-app></part-test-app>",
+  "css": { "width": "420px", "height": "600px", "top": "0px", "right": "250px" },
+  "preserveAspectRatio": false
+}

@@ -1,0 +1,10 @@
+{
+  "name": "Individual Part Repair",
+  "author": "Jesus Goose",
+  "version": "3.5",
+  "description": "Allows for the repair of individual parts in Career Mode.",
+  "directive": "careerRepairApp",
+  "domElement": "<career-repair-app></career-repair-app>",
+  "css": { "width": "750px", "height": "610px", "top": "0px", "right": "450px" },
+  "preserveAspectRatio": false
+}
